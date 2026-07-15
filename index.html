@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LENK PROJE — Elektrik Proje &amp; Danışmanlık</title>
-  <meta name="description" content="AG/OG elektrik projeleri, mühendislik danışmanlığı ve taahhüt yönetimi. Konsept tasarımdan devreye almaya, tek çatı altında.">
+  <title>LENK · Elektrik Mühendisliği — Danışmanlık · Proje · Teknoloji</title>
+  <meta name="description" content="LENK — uçtan uca elektrik mühendisliği. Danışmanlık, proje, teknoloji ve devreye alma. Keşif, metraj, fiyat ve rapor için bize ulaşın.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2318140F'/%3E%3Crect x='12' width='4' height='4' fill='%232F66D6'/%3E%3Cpath d='M4 5H7V12H11V14H4Z' fill='%23F4F0E7'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <!-- ═══ LOADER ═══ -->
   <div class="loader" id="loader">
-    <div class="loader__brand">LENK PROJE</div>
+    <div class="loader__brand">LENK<span>.</span></div>
+    <div class="loader__tag">ŞEBEKE BAĞLANIYOR</div>
     <div class="loader__bar"><span id="loaderBar"></span></div>
     <div class="loader__pct" id="loaderPct">000</div>
   </div>
@@ -24,24 +26,26 @@
 
   <!-- ═══ HEADER ═══ -->
   <header class="header">
-    <a href="#hero" class="header__brand">LENK PROJE<span>®</span></a>
+    <a href="#hero" class="header__brand"><img src="assets/lenk-logo.png" alt="LENK"></a>
     <nav class="header__nav">
-      <a href="#hero">Anasayfa</a>
-      <a href="#proje">Proje Tasarımı</a>
       <a href="#danismanlik">Danışmanlık</a>
-      <a href="#taahhut">Taahhüt</a>
-      <a href="#iletisim" class="header__cta">İletişim</a>
+      <a href="#proje">Proje</a>
+      <a href="#teknoloji">Teknoloji</a>
+      <a href="#surec">Süreç</a>
+      <a href="#iletisim">İletişim</a>
+      <a href="#iletisim" class="header__cta">Teklif Al →</a>
     </nav>
-    <div class="header__counter"><span id="secNow">000</span> / 004</div>
+    <div class="header__counter"><span id="secNow">000</span> / 005</div>
   </header>
 
   <!-- ═══ SAĞ TARAF İLERLEME NOKTALARI ═══ -->
   <div class="dots" id="dots">
     <a href="#hero" data-i="0"></a>
-    <a href="#proje" data-i="1"></a>
-    <a href="#danismanlik" data-i="2"></a>
-    <a href="#taahhut" data-i="3"></a>
-    <a href="#iletisim" data-i="4"></a>
+    <a href="#danismanlik" data-i="1"></a>
+    <a href="#proje" data-i="2"></a>
+    <a href="#teknoloji" data-i="3"></a>
+    <a href="#surec" data-i="4"></a>
+    <a href="#iletisim" data-i="5"></a>
   </div>
 
   <main id="content">
@@ -49,102 +53,155 @@
     <!-- ═══ 000 · GİRİŞ ═══ -->
     <section class="panel panel--hero" id="hero" data-i="0">
       <div class="panel__inner">
-        <div class="hero__tag reveal">ELEKTRİK PROJE &amp; DANIŞMANLIK</div>
+        <div class="hero__tag reveal">DANIŞMANLIK · PROJE · TEST &amp; DEVREYE ALMA</div>
         <h1 class="hero__title">
-          <span class="line"><span class="reveal">ENERJİNİZİ</span></span>
-          <span class="line"><span class="reveal d1">PROJEYE</span></span>
-          <span class="line"><span class="reveal d2">DÖNÜŞTÜRÜYORUZ.</span></span>
+          <span class="line"><span class="reveal">UÇTAN UCA</span></span>
+          <span class="line"><span class="reveal d1">ELEKTRİK</span></span>
+          <span class="line"><span class="reveal d2">MÜHENDİSLİĞİ<i>.</i></span></span>
         </h1>
-        <p class="hero__sub reveal d3">Konsept tasarımdan devreye almaya — elektrik projelerinizin
-        her aşamasında mühendislik hassasiyeti.</p>
+        <p class="hero__sub reveal d3">Keşiften devreye almaya; danışmanlık, proje ve teknoloji
+        tek çatı altında.</p>
+        <div class="hero__cta reveal d3">
+          <a href="#iletisim" class="btn-primary">Keşif &amp; Teklif Al <i>→</i></a>
+          <a href="#danismanlik" class="btn-ghost">İncele</a>
+        </div>
+        <div class="hero__chips reveal d4">
+          <span>KONUT</span><span>TİCARİ</span><span>FABRİKA / SANAYİ</span><span>ALTYAPI</span>
+        </div>
         <div class="hero__scroll reveal d4">
           <span class="hero__mouse"><span></span></span>
-          KAYDIRIN
+          KAYDIR
         </div>
       </div>
     </section>
 
-    <!-- ═══ 001 · PROJE TASARIMI ═══ -->
-    <section class="panel" id="proje" data-i="1">
+    <!-- ═══ 001 · DANIŞMANLIK ═══ -->
+    <section class="panel" id="danismanlik" data-i="1">
       <div class="panel__inner panel__inner--left">
-        <div class="sec__num reveal">001</div>
+        <div class="sec__num reveal">01 — DANIŞMANLIK</div>
         <h2 class="sec__title">
-          <span class="line"><span class="reveal">PROJE</span></span>
-          <span class="line"><span class="reveal d1">TASARIMI</span></span>
+          <span class="line"><span class="reveal">DOĞRU KARAR,</span></span>
+          <span class="line"><span class="reveal d1">İLK GÜNDEN.</span></span>
         </h2>
-        <p class="sec__desc reveal d2">AG / OG elektrik projeleri, kuvvetli &amp; zayıf akım tesisatları,
-        aydınlatma ve enerji dağıtım sistemleri için uygulamaya hazır, onaylı projeler üretiyoruz.</p>
+        <p class="sec__desc reveal d2">Fizibilite, keşif–metraj ve mimari–elektrik koordinasyonuyla
+        yatırımınızı en baştan güvence altına alıyoruz.</p>
         <ul class="sec__list">
-          <li class="reveal d2"><i>→</i> AG / OG Elektrik Projeleri</li>
-          <li class="reveal d3"><i>→</i> Kuvvetli &amp; Zayıf Akım Tesisatları</li>
-          <li class="reveal d3"><i>→</i> Aydınlatma &amp; Enerji Dağıtımı</li>
-          <li class="reveal d4"><i>→</i> Trafo &amp; Kompanzasyon Sistemleri</li>
+          <li class="reveal d2"><i>→</i> Fizibilite &amp; yük analizi</li>
+          <li class="reveal d2"><i>→</i> Keşif, metraj &amp; maliyet</li>
+          <li class="reveal d3"><i>→</i> Mimari–elektrik koordinasyonu</li>
+          <li class="reveal d3"><i>→</i> Yönetmelik uygunluğu</li>
+          <li class="reveal d4"><i>→</i> Enerji verimliliği</li>
+          <li class="reveal d4"><i>→</i> Bağımsız rapor / bilirkişi</li>
         </ul>
+        <a href="#iletisim" class="sec__cta reveal d4">Danışmanlık talep et <i>→</i></a>
       </div>
     </section>
 
-    <!-- ═══ 002 · DANIŞMANLIK ═══ -->
-    <section class="panel" id="danismanlik" data-i="2">
+    <!-- ═══ 002 · PROJE ═══ -->
+    <section class="panel" id="proje" data-i="2">
       <div class="panel__inner panel__inner--right">
-        <div class="sec__num reveal">002</div>
+        <div class="sec__num reveal">02 — PROJE</div>
         <h2 class="sec__title">
-          <span class="line"><span class="reveal">MÜHENDİSLİK</span></span>
-          <span class="line"><span class="reveal d1">DANIŞMANLIĞI</span></span>
+          <span class="line"><span class="reveal">UYGULANABİLİR</span></span>
+          <span class="line"><span class="reveal d1">PROJELER.</span></span>
         </h2>
-        <p class="sec__desc reveal d2">Yatırım kararından işletmeye; fizibilite, keşif–metraj,
-        enerji verimliliği ve periyodik denetim süreçlerinde yanınızdayız.</p>
+        <p class="sec__desc reveal d2">Tek hat şemasından metraja; konut, ticari yapı, fabrika ve
+        altyapı için eksiksiz, onaya hazır elektrik projeleri.</p>
         <ul class="sec__list">
-          <li class="reveal d2"><i>→</i> Fizibilite &amp; Teknik Şartname</li>
-          <li class="reveal d3"><i>→</i> Keşif, Metraj &amp; Maliyet Analizi</li>
-          <li class="reveal d3"><i>→</i> Enerji Verimliliği Etütleri</li>
-          <li class="reveal d4"><i>→</i> Periyodik Kontrol &amp; Raporlama</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ═══ 003 · TAAHHÜT ═══ -->
-    <section class="panel" id="taahhut" data-i="3">
-      <div class="panel__inner panel__inner--left">
-        <div class="sec__num reveal">003</div>
-        <h2 class="sec__title">
-          <span class="line"><span class="reveal">UYGULAMA &amp;</span></span>
-          <span class="line"><span class="reveal d1">TAAHHÜT</span></span>
-        </h2>
-        <p class="sec__desc reveal d2">Sahada projenin birebir hayata geçmesi için koordinasyon,
-        test, kabul ve devreye alma süreçlerini uçtan uca yönetiyoruz.</p>
-        <ul class="sec__list">
-          <li class="reveal d2"><i>→</i> Saha Koordinasyonu &amp; Süpervizyon</li>
-          <li class="reveal d3"><i>→</i> Test &amp; Devreye Alma</li>
-          <li class="reveal d3"><i>→</i> Kabul İşlemleri &amp; As-Built</li>
-          <li class="reveal d4"><i>→</i> İşletme &amp; Bakım Desteği</li>
+          <li class="reveal d2"><i>→</i> Tek hat şeması &amp; yük cetveli</li>
+          <li class="reveal d2"><i>→</i> Aydınlatma &amp; kuvvet</li>
+          <li class="reveal d3"><i>→</i> Topraklama &amp; paratoner</li>
+          <li class="reveal d3"><i>→</i> Kompanzasyon &amp; dağıtım</li>
+          <li class="reveal d4"><i>→</i> AutoCAD çizim &amp; revizyon</li>
+          <li class="reveal d4"><i>→</i> Metraj &amp; keşif dosyası</li>
         </ul>
         <div class="stats">
-          <div class="stat reveal d3"><b data-count="150">0</b><span>+ Tamamlanan Proje</span></div>
-          <div class="stat reveal d4"><b data-count="12">0</b><span>Yıllık Deneyim</span></div>
-          <div class="stat reveal d4"><b data-count="98">0</b><span>% Zamanında Teslim</span></div>
+          <div class="stat reveal d3"><b data-count="1420" data-suffix=" m">0</b><span>Kablo</span></div>
+          <div class="stat reveal d4"><b data-count="86" data-suffix="">0</b><span>Armatür</span></div>
+          <div class="stat reveal d4"><b data-count="7" data-suffix="">0</b><span>Pano</span></div>
         </div>
+        <a href="#iletisim" class="sec__cta reveal d4">Proje teklifi al <i>→</i></a>
       </div>
     </section>
 
-    <!-- ═══ 004 · İLETİŞİM ═══ -->
-    <section class="panel panel--contact" id="iletisim" data-i="4">
-      <div class="panel__inner">
-        <div class="sec__num reveal">004</div>
-        <h2 class="contact__title">
-          <span class="line"><span class="reveal">PROJENİZİ</span></span>
-          <span class="line"><span class="reveal d1">KONUŞALIM<i>.</i></span></span>
+    <!-- ═══ 003 · TEKNOLOJİ ═══ -->
+    <section class="panel" id="teknoloji" data-i="3">
+      <div class="panel__inner panel__inner--left">
+        <div class="sec__num reveal">03 — TEKNOLOJİ</div>
+        <h2 class="sec__title">
+          <span class="line"><span class="reveal">AKILLI BİNALAR,</span></span>
+          <span class="line"><span class="reveal d1">ZAYIF AKIM.</span></span>
         </h2>
-        <a class="contact__mail reveal d2" href="mailto:info@lenkproje.com.tr">info@lenkproje.com.tr</a>
-        <div class="contact__row reveal d3">
-          <a href="tel:+905000000000">+90 500 000 00 00</a>
+        <p class="sec__desc reveal d2">Yapısal kablolamadan yazılıma; ağ altyapısı, güvenlik ve
+        otomasyon sistemlerini tek elden entegre ediyoruz.</p>
+        <ul class="sec__list">
+          <li class="reveal d2"><i>→</i> Yapısal kablolama &amp; network</li>
+          <li class="reveal d2"><i>→</i> CCTV &amp; geçiş kontrol</li>
+          <li class="reveal d3"><i>→</i> Yangın algılama &amp; seslendirme</li>
+          <li class="reveal d3"><i>→</i> KNX / bina otomasyonu</li>
+          <li class="reveal d4"><i>→</i> Sistem odası &amp; sunucu</li>
+          <li class="reveal d4"><i>→</i> Yazılım &amp; entegrasyon</li>
+        </ul>
+        <a href="#iletisim" class="sec__cta reveal d4">Teknik görüşme <i>→</i></a>
+      </div>
+    </section>
+
+    <!-- ═══ 004 · SÜREÇ ═══ -->
+    <section class="panel" id="surec" data-i="4">
+      <div class="panel__inner panel__inner--right">
+        <div class="sec__num reveal">04 — SÜREÇ</div>
+        <h2 class="sec__title">
+          <span class="line"><span class="reveal">KEŞİFTEN</span></span>
+          <span class="line"><span class="reveal d1">DEVREYE ALMAYA.</span></span>
+        </h2>
+        <ol class="steps">
+          <li class="reveal d2"><b>01</b><strong>Keşif</strong><span>Sahayı ve ihtiyacı yerinde inceleriz.</span></li>
+          <li class="reveal d2"><b>02</b><strong>Proje &amp; Metraj</strong><span>Projeyi, yük ve metraj hesabını çıkarırız.</span></li>
+          <li class="reveal d3"><b>03</b><strong>Uygulama</strong><span>Sahada uygular ve denetleriz.</span></li>
+          <li class="reveal d3"><b>04</b><strong>Test &amp; Devreye Alma</strong><span>Test eder, devreye alır ve teslim ederiz.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ═══ 005 · İLETİŞİM ═══ -->
+    <section class="panel panel--contact" id="iletisim" data-i="5">
+      <div class="panel__inner">
+        <div class="sec__num reveal">05 — BAŞLAYALIM</div>
+        <h2 class="contact__title">
+          <span class="line"><span class="reveal">ELİNİZDE BİR ELEKTRİK</span></span>
+          <span class="line"><span class="reveal d1">PROJESİ Mİ VAR<i>?</i></span></span>
+        </h2>
+        <p class="contact__sub reveal d2">Projenizi paylaşın; fiyat, rapor veya keşif–metraj ile
+        hızlıca dönelim.</p>
+        <div class="offers">
+          <a class="offer reveal d2" href="mailto:info@lenk.com.tr?subject=Fiyat%20Teklifi%20Talebi">
+            <b>₺</b><strong>Fiyat Al</strong>
+            <span>Projenize göre kalem kalem fiyat teklifi.</span>
+            <em>Teklif iste →</em>
+          </a>
+          <a class="offer reveal d3" href="mailto:info@lenk.com.tr?subject=Teknik%20Rapor%20Talebi">
+            <b>▤</b><strong>Rapor Çıkart</strong>
+            <span>Mevcut tesisiniz için bağımsız değerlendirme.</span>
+            <em>Rapor iste →</em>
+          </a>
+          <a class="offer reveal d3" href="mailto:info@lenk.com.tr?subject=Ke%C5%9Fif%20ve%20Metraj%20Talebi">
+            <b>⊹</b><strong>Keşif &amp; Metraj</strong>
+            <span>Sahada keşif, ölçüm ve metraj dosyası.</span>
+            <em>Keşif iste →</em>
+          </a>
+        </div>
+        <div class="contact__row reveal d4">
+          <a href="tel:+905462366163">0546 236 61 63</a>
           <span>·</span>
-          <a href="#">LinkedIn</a>
+          <a href="mailto:info@lenk.com.tr">info@lenk.com.tr</a>
           <span>·</span>
-          <a href="#">Instagram</a>
+          <a href="https://www.linkedin.com/company/lenkproje/" target="_blank" rel="noopener">/company/lenkproje</a>
+          <span>·</span>
+          <a href="https://wa.me/905462366163" target="_blank" rel="noopener">WhatsApp'tan yaz</a>
         </div>
         <footer class="footer reveal d4">
-          <span>© 2026 LENK PROJE Mühendislik</span>
-          <span>Elektrik Proje &amp; Danışmanlık</span>
+          <span>© 2026 LENK — Tüm hakları saklıdır.</span>
+          <span>ELEKTRİK · PROJE · TEKNOLOJİ</span>
           <a href="#hero">Yukarı Dön ↑</a>
         </footer>
       </div>

@@ -1,7 +1,7 @@
 /* ════════════════════════════════════════════════════════
-   LENK PROJE — scroll'a bağlı 5 sahneli 3D parçacık kurgusu
-   000 Enerji çekirdeği → 001 Proje ızgarası → 002 Danışmanlık ağı
-   → 003 Enerji helezonu → 004 İletişim halkası
+   LENK — scroll'a bağlı 6 sahneli 3D parçacık kurgusu
+   000 Enerji çekirdeği → 001 Danışmanlık ağı → 002 Proje ızgarası
+   → 003 Akıllı bina → 004 Süreç helezonu → 005 İletişim halkası
    ════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -23,8 +23,8 @@
 
   /* ─── Parçacık sayıları ─── */
   var N = 6000;          // toplam parçacık
-  var AM = 1200;         // amber (enerjili) parçacık: 0..AM-1
-  var STATES = 5;
+  var AM = 1200;         // mavi (enerjili) parçacık: 0..AM-1
+  var STATES = 6;
 
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
   var gauss = function () {
@@ -54,9 +54,9 @@
     }
   })();
 
-  /* 001 · PROJE IZGARASI — teknik plan düzlemi + yükselen yapı */
+  /* 002 · PROJE IZGARASI — teknik plan düzlemi + yükselen yapı */
   (function () {
-    var a = targets[1];
+    var a = targets[2];
     var tilt = -0.62;                            // düzlemi kameraya doğru yatır
     var ct = Math.cos(tilt), st = Math.sin(tilt);
     function put(i, x, y, z) {                   // X ekseni etrafında döndürerek yerleştir
@@ -87,10 +87,10 @@
     }
   })();
 
-  /* 002 · DANIŞMANLIK AĞI — düğümler + kümeler */
+  /* 001 · DANIŞMANLIK AĞI — düğümler + kümeler */
   var netNodes = [];
   (function () {
-    var a = targets[2];
+    var a = targets[1];
     var K = 14, tries = 0;
     while (netNodes.length < K && tries++ < 4000) {
       var p = new THREE.Vector3(rnd(-1, 1), rnd(-1, 1), rnd(-1, 1));
@@ -108,9 +108,25 @@
     }
   })();
 
-  /* 003 · ENERJİ HELEZONU — çift sarmal + merkez ışın */
+  /* 003 · AKILLI BİNA — kat düzlemleri + veri kolonları */
   (function () {
     var a = targets[3];
+    var FLOORS = 7, Wb = 1.35, Db = 1.0, Hb = 4.6;
+    var cols = [[-Wb, -Db], [Wb, -Db], [Wb, Db], [-Wb, Db], [0, 0]];
+    for (var i = 0; i < AM; i++) {               // mavi: veri kolonları
+      var c2 = cols[i % cols.length];
+      set(a, i, c2[0] + gauss() * 0.05, rnd(-Hb / 2, Hb / 2), c2[1] + gauss() * 0.05);
+    }
+    for (var j = AM; j < N; j++) {               // karbon: kat plakaları
+      var fl = Math.floor(rnd(0, FLOORS));
+      var y = -Hb / 2 + fl * (Hb / (FLOORS - 1));
+      set(a, j, rnd(-Wb, Wb), y + gauss() * 0.02, rnd(-Db, Db));
+    }
+  })();
+
+  /* 004 · SÜREÇ HELEZONU — çift sarmal + merkez ışın */
+  (function () {
+    var a = targets[4];
     for (var i = 0; i < N; i++) {
       if (i < AM) {                              // merkez enerji ışını
         var y0 = rnd(-2.5, 2.5);
@@ -126,9 +142,9 @@
     }
   })();
 
-  /* 004 · İLETİŞİM HALKASI — kameraya bakan torus */
+  /* 005 · İLETİŞİM HALKASI — kameraya bakan torus */
   (function () {
-    var a = targets[4];
+    var a = targets[5];
     for (var i = 0; i < N; i++) {
       var u = Math.random() * Math.PI * 2;
       var minor = i < AM ? 0.06 : 0.26;
@@ -145,14 +161,14 @@
   var stagger = new Float32Array(N);
   var phase = new Float32Array(N);
 
-  var cInk = new THREE.Color(0x1d1c16);
-  var cInk2 = new THREE.Color(0x3a3830);
-  var cAmber = new THREE.Color(0xff7a00);
-  var cAmber2 = new THREE.Color(0xffc06a);
+  var cInk = new THREE.Color(0x15181a);
+  var cInk2 = new THREE.Color(0x3d4449);
+  var cAccent = new THREE.Color(0x2f66d6);
+  var cAccent2 = new THREE.Color(0x8fb4ff);
 
   for (var i = 0; i < N; i++) {
     var c;
-    if (i < AM) c = cAmber.clone().lerp(cAmber2, Math.random());
+    if (i < AM) c = cAccent.clone().lerp(cAccent2, Math.random());
     else        c = cInk.clone().lerp(cInk2, Math.random() * 0.8);
     colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b;
     sizes[i] = i < AM ? rnd(9, 22) : rnd(5, 13);
@@ -213,7 +229,7 @@
     }
     boltGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(segs), 3));
   })();
-  var boltMat = new THREE.LineBasicMaterial({ color: 0xff8a1e, transparent: true, opacity: 0 });
+  var boltMat = new THREE.LineBasicMaterial({ color: 0x4d84f0, transparent: true, opacity: 0 });
   world.add(new THREE.LineSegments(boltGeo, boltMat));
 
   /* ════════ AĞ BAĞLANTI ÇİZGİLERİ (sahne 002) ════════ */
@@ -227,7 +243,7 @@
                     netNodes[b2].x, netNodes[b2].y, netNodes[b2].z);
     netGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(segs), 3));
   })();
-  var netMat = new THREE.LineBasicMaterial({ color: 0x2a2922, transparent: true, opacity: 0 });
+  var netMat = new THREE.LineBasicMaterial({ color: 0x22262a, transparent: true, opacity: 0 });
   world.add(new THREE.LineSegments(netGeo, netMat));
 
   /* ════════ MERKEZ IŞIMA (sprite) ════════ */
@@ -238,19 +254,19 @@
     var gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
     gr.addColorStop(0, inner);
     gr.addColorStop(0.35, outer);
-    gr.addColorStop(1, 'rgba(255,140,30,0)');
+    gr.addColorStop(1, 'rgba(60,110,220,0)');
     g.fillStyle = gr;
     g.fillRect(0, 0, 256, 256);
     return new THREE.CanvasTexture(cv);
   }
   var glowBig = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: glowTexture('rgba(255,190,110,0.85)', 'rgba(255,122,0,0.28)'),
+    map: glowTexture('rgba(170,200,255,0.85)', 'rgba(47,102,214,0.28)'),
     transparent: true, depthWrite: false
   }));
   glowBig.scale.set(5.4, 5.4, 1);
   world.add(glowBig);
   var glowHot = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: glowTexture('rgba(255,255,240,0.95)', 'rgba(255,170,60,0.5)'),
+    map: glowTexture('rgba(245,250,255,0.95)', 'rgba(110,150,232,0.5)'),
     transparent: true, depthWrite: false
   }));
   glowHot.scale.set(1.6, 1.6, 1);
@@ -275,8 +291,8 @@
   function smooth(t) { return t * t * (3 - 2 * t); }
 
   /* durum başına kamera z / ışıma gücü */
-  var camZ  = [6.4, 7.6, 6.6, 7.8, 6.2];
-  var glowA = [1.0, 0.18, 0.4, 0.65, 0.5];
+  var camZ  = [6.4, 6.6, 7.6, 7.4, 7.8, 6.2];
+  var glowA = [1.0, 0.4, 0.18, 0.3, 0.65, 0.5];
 
   var clock = new THREE.Clock();
 
@@ -322,7 +338,7 @@
     boltMat.opacity = bell(0) * 0.55 * flick;
 
     /* ağ çizgileri: danışmanlık sahnesinde */
-    netMat.opacity = bell(2) * 0.32;
+    netMat.opacity = bell(1) * 0.32;
 
     renderer.render(scene, camera);
     requestAnimationFrame(tick);
@@ -348,7 +364,7 @@
       var i2 = en.target.getAttribute('data-i');
       secNow.textContent = '00' + i2;
       dotEls.forEach(function (d) { d.classList.toggle('on', d.getAttribute('data-i') === i2); });
-      if (i2 === '3' && !counted) { counted = true; runCounters(); }
+      if (i2 === '2' && !counted) { counted = true; runCounters(); }
     });
   }, { threshold: 0.45 });
   panels.forEach(function (p2) { io.observe(p2); });
@@ -356,10 +372,11 @@
   function runCounters() {
     document.querySelectorAll('[data-count]').forEach(function (el) {
       var end = parseInt(el.getAttribute('data-count'), 10);
+      var suf = el.getAttribute('data-suffix') || '';
       var t0 = performance.now(), dur = 1600;
       (function step(now) {
         var k = Math.min((now - t0) / dur, 1);
-        el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+        el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + suf;
         if (k < 1) requestAnimationFrame(step);
       })(t0);
     });
