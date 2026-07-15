@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════
-   VOLTRA — scroll'a bağlı 5 sahneli 3D parçacık kurgusu
+   LENK PROJE — scroll'a bağlı 5 sahneli 3D parçacık kurgusu
    000 Enerji çekirdeği → 001 Proje ızgarası → 002 Danışmanlık ağı
    → 003 Enerji helezonu → 004 İletişim halkası
    ════════════════════════════════════════════════════════ */
