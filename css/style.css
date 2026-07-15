@@ -1,0 +1,308 @@
+/* ════════════════════════════════════════════════════
+   VOLTRA — Elektrik Proje & Danışmanlık
+   Işıklı metalik zemin, karbon partiküller, amber enerji
+   ════════════════════════════════════════════════════ */
+
+:root {
+  --bg: #d9d8d4;
+  --bg-2: #c9c8c3;
+  --ink: #16150f;
+  --ink-soft: #4c4a43;
+  --amber: #ff7a00;
+  --amber-soft: #ffb35c;
+  --hair: rgba(22, 21, 15, .18);
+  --font-d: 'Archivo', sans-serif;
+  --font-t: 'Space Grotesk', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-t);
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--amber); color: #fff; }
+
+/* ─── Loader ─── */
+.loader {
+  position: fixed; inset: 0; z-index: 100;
+  background: var(--ink);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 22px;
+  transition: opacity .8s ease, visibility .8s;
+}
+.loader.done { opacity: 0; visibility: hidden; }
+.loader__brand {
+  font-family: var(--font-d); font-weight: 800;
+  font-size: clamp(28px, 4vw, 44px); letter-spacing: .35em;
+  color: #d9d8d4; padding-left: .35em;
+}
+.loader__bar {
+  width: min(280px, 60vw); height: 1px;
+  background: rgba(217, 216, 212, .2); overflow: hidden;
+}
+.loader__bar span {
+  display: block; height: 100%; width: 0%;
+  background: var(--amber);
+  transition: width .25s ease;
+}
+.loader__pct {
+  font-size: 11px; letter-spacing: .3em;
+  color: rgba(217, 216, 212, .55);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── 3D sahne ─── */
+#scene {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0; display: block;
+}
+
+/* ─── Header ─── */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 26px clamp(20px, 4vw, 56px);
+  mix-blend-mode: darken;
+}
+.header__brand {
+  font-family: var(--font-d); font-weight: 800;
+  font-size: 17px; letter-spacing: .28em;
+  color: var(--ink); text-decoration: none;
+}
+.header__brand span { font-size: 9px; vertical-align: super; opacity: .5; }
+.header__nav { display: flex; gap: clamp(16px, 2.6vw, 38px); align-items: center; }
+.header__nav a {
+  position: relative;
+  font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--ink-soft); text-decoration: none;
+  transition: color .3s;
+}
+.header__nav a::after {
+  content: ''; position: absolute; left: 0; bottom: -5px;
+  width: 100%; height: 1px; background: var(--amber);
+  transform: scaleX(0); transform-origin: right;
+  transition: transform .35s ease;
+}
+.header__nav a:hover { color: var(--ink); }
+.header__nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+.header__cta {
+  border: 1px solid var(--hair); border-radius: 99px;
+  padding: 8px 18px;
+}
+.header__cta::after { display: none; }
+.header__cta:hover { background: var(--ink); color: var(--bg) !important; }
+.header__counter {
+  font-size: 11px; letter-spacing: .25em;
+  color: var(--ink-soft); font-variant-numeric: tabular-nums;
+}
+.header__counter #secNow { color: var(--amber); }
+
+/* ─── İlerleme noktaları ─── */
+.dots {
+  position: fixed; right: clamp(14px, 2.4vw, 34px); top: 50%;
+  transform: translateY(-50%); z-index: 50;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.dots a {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: transparent; border: 1px solid var(--ink-soft);
+  transition: all .4s ease;
+}
+.dots a.on {
+  background: var(--amber); border-color: var(--amber);
+  box-shadow: 0 0 12px rgba(255, 122, 0, .6);
+  transform: scale(1.25);
+}
+
+/* ─── Paneller ─── */
+main { position: relative; z-index: 10; }
+
+.panel {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 0 clamp(20px, 6vw, 90px);
+  position: relative;
+}
+.panel__inner { width: 100%; max-width: 1240px; margin: 0 auto; }
+.panel__inner--left  { display: flex; flex-direction: column; align-items: flex-start; max-width: 1240px; }
+.panel__inner--right { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.panel__inner--right .sec__list li { flex-direction: row-reverse; }
+
+/* ─── Hero ─── */
+.panel--hero .panel__inner {
+  text-align: left;
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.hero__tag {
+  font-size: 11px; letter-spacing: .4em; color: var(--ink-soft);
+  margin-bottom: 26px;
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.hero__tag::before {
+  content: ''; width: 34px; height: 1px; background: var(--amber);
+  display: inline-block;
+}
+.hero__title {
+  font-family: var(--font-d); font-weight: 800;
+  font-size: clamp(44px, 8.4vw, 118px);
+  line-height: .96; letter-spacing: -.015em;
+}
+.hero__sub {
+  margin-top: 30px; max-width: 420px;
+  font-size: clamp(13px, 1.25vw, 16px); font-weight: 300;
+  line-height: 1.75; color: var(--ink-soft);
+}
+.hero__scroll {
+  margin-top: 56px;
+  display: inline-flex; align-items: center; gap: 14px;
+  font-size: 10px; letter-spacing: .35em; color: var(--ink-soft);
+}
+.hero__mouse {
+  width: 20px; height: 32px; border: 1px solid var(--ink-soft);
+  border-radius: 12px; position: relative;
+}
+.hero__mouse span {
+  position: absolute; left: 50%; top: 6px;
+  width: 3px; height: 6px; margin-left: -1.5px;
+  border-radius: 2px; background: var(--amber);
+  animation: wheel 1.8s ease-in-out infinite;
+}
+@keyframes wheel {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  70%      { transform: translateY(12px); opacity: 0; }
+}
+
+/* ─── Bölümler ─── */
+.sec__num {
+  font-size: 12px; letter-spacing: .5em; color: var(--amber);
+  margin-bottom: 20px; font-variant-numeric: tabular-nums;
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.sec__num::after {
+  content: ''; width: 44px; height: 1px;
+  background: var(--hair); display: inline-block;
+}
+.sec__title {
+  font-family: var(--font-d); font-weight: 800;
+  font-size: clamp(36px, 6.4vw, 88px);
+  line-height: .98; letter-spacing: -.01em;
+}
+.sec__desc {
+  margin-top: 26px; max-width: 460px;
+  font-size: clamp(13px, 1.2vw, 15px); font-weight: 300;
+  line-height: 1.8; color: var(--ink-soft);
+}
+.sec__list { margin-top: 34px; list-style: none; }
+.sec__list li {
+  display: flex; align-items: center; gap: 14px;
+  padding: 13px 0;
+  font-size: clamp(13px, 1.25vw, 16px); font-weight: 500;
+  border-bottom: 1px solid var(--hair);
+  min-width: min(440px, 76vw);
+  transition: padding-left .35s ease;
+}
+.sec__list li i {
+  font-style: normal; color: var(--amber);
+  transition: transform .35s ease;
+}
+.sec__list li:hover { padding-left: 10px; }
+.sec__list li:hover i { transform: translateX(5px); }
+.panel__inner--right .sec__list li:hover { padding-left: 0; padding-right: 10px; }
+.panel__inner--right .sec__list li:hover i { transform: translateX(-5px) scaleX(-1); }
+.panel__inner--right .sec__list li i { transform: scaleX(-1); }
+.panel__inner--right .sec__num { flex-direction: row-reverse; }
+
+/* ─── İstatistikler ─── */
+.stats { display: flex; gap: clamp(28px, 5vw, 70px); margin-top: 52px; flex-wrap: wrap; }
+.stat b {
+  font-family: var(--font-d); font-weight: 800;
+  font-size: clamp(30px, 3.6vw, 52px); display: block;
+  font-variant-numeric: tabular-nums;
+}
+.stat span {
+  font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ─── İletişim ─── */
+.panel--contact { text-align: center; }
+.panel--contact .panel__inner {
+  display: flex; flex-direction: column; align-items: center;
+}
+.panel--contact .footer { width: 100%; }
+.panel--contact .sec__num { justify-content: center; }
+.panel--contact .sec__num::after { display: none; }
+.contact__title {
+  font-family: var(--font-d); font-weight: 800;
+  font-size: clamp(44px, 9vw, 128px); line-height: .96;
+}
+.contact__title i { font-style: normal; color: var(--amber); }
+.contact__mail {
+  display: inline-block; margin-top: 42px;
+  font-size: clamp(16px, 2.2vw, 26px); font-weight: 500;
+  color: var(--ink); text-decoration: none;
+  border: 1px solid var(--hair); border-radius: 99px;
+  padding: 18px 44px;
+  transition: all .4s ease;
+}
+.contact__mail:hover {
+  background: var(--ink); color: var(--bg);
+  box-shadow: 0 18px 50px -18px rgba(22, 21, 15, .55);
+}
+.contact__row {
+  margin-top: 28px; display: flex; gap: 16px;
+  align-items: center; justify-content: center;
+  font-size: 13px; color: var(--ink-soft);
+}
+.contact__row a { color: var(--ink-soft); text-decoration: none; transition: color .3s; }
+.contact__row a:hover { color: var(--amber); }
+.footer {
+  margin-top: clamp(60px, 12vh, 130px);
+  padding-top: 26px; border-top: 1px solid var(--hair);
+  display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  font-size: 11px; letter-spacing: .12em; color: var(--ink-soft);
+}
+.footer a { color: var(--ink); text-decoration: none; }
+
+/* ─── Reveal animasyonları ─── */
+.line { display: block; overflow: hidden; }
+.reveal {
+  display: inline-block;
+  opacity: 0; transform: translateY(110%);
+  transition: opacity .9s cubic-bezier(.16, 1, .3, 1),
+              transform .9s cubic-bezier(.16, 1, .3, 1);
+}
+p.reveal, div.reveal, li.reveal, a.reveal, footer.reveal {
+  transform: translateY(34px);
+}
+.reveal.d1 { transition-delay: .1s; }
+.reveal.d2 { transition-delay: .2s; }
+.reveal.d3 { transition-delay: .32s; }
+.reveal.d4 { transition-delay: .45s; }
+.in .reveal { opacity: 1; transform: translateY(0); }
+.hero__scroll.reveal, .hero__tag.reveal, .sec__num.reveal { display: inline-flex; }
+.contact__row.reveal, .footer.reveal { display: flex; }
+.stat.reveal { display: block; }
+
+/* ─── Mobil ─── */
+@media (max-width: 760px) {
+  .header__nav a:not(.header__cta) { display: none; }
+  .dots { display: none; }
+  .panel__inner--right { align-items: flex-start; text-align: left; }
+  .panel__inner--right .sec__list li { flex-direction: row; }
+  .panel__inner--right .sec__list li i { transform: none; }
+  .panel__inner--right .sec__num { flex-direction: row; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transition: none; opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}

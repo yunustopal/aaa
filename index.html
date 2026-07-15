@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOLTRA — Elektrik Proje &amp; Danışmanlık</title>
+  <meta name="description" content="AG/OG elektrik projeleri, mühendislik danışmanlığı ve taahhüt yönetimi. Konsept tasarımdan devreye almaya, tek çatı altında.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ═══ LOADER ═══ -->
+  <div class="loader" id="loader">
+    <div class="loader__brand">VOLTRA</div>
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+    <div class="loader__pct" id="loaderPct">000</div>
+  </div>
+
+  <!-- ═══ 3D CANVAS (sabit, tüm site boyunca yaşar) ═══ -->
+  <canvas id="scene"></canvas>
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header">
+    <a href="#hero" class="header__brand">VOLTRA<span>®</span></a>
+    <nav class="header__nav">
+      <a href="#hero">Anasayfa</a>
+      <a href="#proje">Proje Tasarımı</a>
+      <a href="#danismanlik">Danışmanlık</a>
+      <a href="#taahhut">Taahhüt</a>
+      <a href="#iletisim" class="header__cta">İletişim</a>
+    </nav>
+    <div class="header__counter"><span id="secNow">000</span> / 004</div>
+  </header>
+
+  <!-- ═══ SAĞ TARAF İLERLEME NOKTALARI ═══ -->
+  <div class="dots" id="dots">
+    <a href="#hero" data-i="0"></a>
+    <a href="#proje" data-i="1"></a>
+    <a href="#danismanlik" data-i="2"></a>
+    <a href="#taahhut" data-i="3"></a>
+    <a href="#iletisim" data-i="4"></a>
+  </div>
+
+  <main id="content">
+
+    <!-- ═══ 000 · GİRİŞ ═══ -->
+    <section class="panel panel--hero" id="hero" data-i="0">
+      <div class="panel__inner">
+        <div class="hero__tag reveal">ELEKTRİK PROJE &amp; DANIŞMANLIK</div>
+        <h1 class="hero__title">
+          <span class="line"><span class="reveal">ENERJİNİZİ</span></span>
+          <span class="line"><span class="reveal d1">PROJEYE</span></span>
+          <span class="line"><span class="reveal d2">DÖNÜŞTÜRÜYORUZ.</span></span>
+        </h1>
+        <p class="hero__sub reveal d3">Konsept tasarımdan devreye almaya — elektrik projelerinizin
+        her aşamasında mühendislik hassasiyeti.</p>
+        <div class="hero__scroll reveal d4">
+          <span class="hero__mouse"><span></span></span>
+          KAYDIRIN
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 001 · PROJE TASARIMI ═══ -->
+    <section class="panel" id="proje" data-i="1">
+      <div class="panel__inner panel__inner--left">
+        <div class="sec__num reveal">001</div>
+        <h2 class="sec__title">
+          <span class="line"><span class="reveal">PROJE</span></span>
+          <span class="line"><span class="reveal d1">TASARIMI</span></span>
+        </h2>
+        <p class="sec__desc reveal d2">AG / OG elektrik projeleri, kuvvetli &amp; zayıf akım tesisatları,
+        aydınlatma ve enerji dağıtım sistemleri için uygulamaya hazır, onaylı projeler üretiyoruz.</p>
+        <ul class="sec__list">
+          <li class="reveal d2"><i>→</i> AG / OG Elektrik Projeleri</li>
+          <li class="reveal d3"><i>→</i> Kuvvetli &amp; Zayıf Akım Tesisatları</li>
+          <li class="reveal d3"><i>→</i> Aydınlatma &amp; Enerji Dağıtımı</li>
+          <li class="reveal d4"><i>→</i> Trafo &amp; Kompanzasyon Sistemleri</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ═══ 002 · DANIŞMANLIK ═══ -->
+    <section class="panel" id="danismanlik" data-i="2">
+      <div class="panel__inner panel__inner--right">
+        <div class="sec__num reveal">002</div>
+        <h2 class="sec__title">
+          <span class="line"><span class="reveal">MÜHENDİSLİK</span></span>
+          <span class="line"><span class="reveal d1">DANIŞMANLIĞI</span></span>
+        </h2>
+        <p class="sec__desc reveal d2">Yatırım kararından işletmeye; fizibilite, keşif–metraj,
+        enerji verimliliği ve periyodik denetim süreçlerinde yanınızdayız.</p>
+        <ul class="sec__list">
+          <li class="reveal d2"><i>→</i> Fizibilite &amp; Teknik Şartname</li>
+          <li class="reveal d3"><i>→</i> Keşif, Metraj &amp; Maliyet Analizi</li>
+          <li class="reveal d3"><i>→</i> Enerji Verimliliği Etütleri</li>
+          <li class="reveal d4"><i>→</i> Periyodik Kontrol &amp; Raporlama</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ═══ 003 · TAAHHÜT ═══ -->
+    <section class="panel" id="taahhut" data-i="3">
+      <div class="panel__inner panel__inner--left">
+        <div class="sec__num reveal">003</div>
+        <h2 class="sec__title">
+          <span class="line"><span class="reveal">UYGULAMA &amp;</span></span>
+          <span class="line"><span class="reveal d1">TAAHHÜT</span></span>
+        </h2>
+        <p class="sec__desc reveal d2">Sahada projenin birebir hayata geçmesi için koordinasyon,
+        test, kabul ve devreye alma süreçlerini uçtan uca yönetiyoruz.</p>
+        <ul class="sec__list">
+          <li class="reveal d2"><i>→</i> Saha Koordinasyonu &amp; Süpervizyon</li>
+          <li class="reveal d3"><i>→</i> Test &amp; Devreye Alma</li>
+          <li class="reveal d3"><i>→</i> Kabul İşlemleri &amp; As-Built</li>
+          <li class="reveal d4"><i>→</i> İşletme &amp; Bakım Desteği</li>
+        </ul>
+        <div class="stats">
+          <div class="stat reveal d3"><b data-count="150">0</b><span>+ Tamamlanan Proje</span></div>
+          <div class="stat reveal d4"><b data-count="12">0</b><span>Yıllık Deneyim</span></div>
+          <div class="stat reveal d4"><b data-count="98">0</b><span>% Zamanında Teslim</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 004 · İLETİŞİM ═══ -->
+    <section class="panel panel--contact" id="iletisim" data-i="4">
+      <div class="panel__inner">
+        <div class="sec__num reveal">004</div>
+        <h2 class="contact__title">
+          <span class="line"><span class="reveal">PROJENİZİ</span></span>
+          <span class="line"><span class="reveal d1">KONUŞALIM<i>.</i></span></span>
+        </h2>
+        <a class="contact__mail reveal d2" href="mailto:info@voltra.com.tr">info@voltra.com.tr</a>
+        <div class="contact__row reveal d3">
+          <a href="tel:+905000000000">+90 500 000 00 00</a>
+          <span>·</span>
+          <a href="#">LinkedIn</a>
+          <span>·</span>
+          <a href="#">Instagram</a>
+        </div>
+        <footer class="footer reveal d4">
+          <span>© 2026 VOLTRA Mühendislik</span>
+          <span>Elektrik Proje &amp; Danışmanlık</span>
+          <a href="#hero">Yukarı Dön ↑</a>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/three.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
